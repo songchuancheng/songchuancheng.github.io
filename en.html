@@ -1,253 +1,511 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Chuancheng Song - HomePage (Information Engineering Institute, CAS)</title>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
-    <meta name="description" content="Chuancheng Song's homepage (Information Engineering Institute, CAS)">
-    <link rel="shortcut icon" href="assets/images/ascii(1).png">
-    <link href='https://fonts.googleapis.com/css?family=Roboto:400,500,400italic,300italic,300,500italic,700,700italic,900,900italic'
-          rel='stylesheet' type='text/css'>
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/font-awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" href="assets/css/main.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chuancheng Song - HomePage (UCAS)</title>
+  <meta name="description" content="Chuancheng Song is a Ph.D. student at the University of Chinese Academy of Sciences, working on graph data mining, AI safety, and multi-agent systems.">
+  <meta name="author" content="Chuancheng Song">
+  <link rel="icon" type="image/png" href="assets/images/ascii(1).png">
+
+  <!-- 访问统计：原来的 Universal Analytics（UA-…）代码已删除，该服务已停止收集数据。
+       如需统计，请在 Google Analytics 新建 GA4 媒体资源，把它提供的 gtag 代码贴在这里。 -->
+
+  <style>
+    /* ========== 全局变量：想换配色或版心宽度，改这里即可 ========== */
+    :root {
+      --ink: #1c2430;          /* 正文颜色 */
+      --muted: #5a6573;        /* 次要文字 */
+      --line: #e6e9ee;         /* 分隔线 */
+      --soft: #f4f6f9;         /* 浅底色 */
+      --accent: #1d4ed8;       /* 强调色（链接、标题竖条） */
+      --accent-soft: #eef3ff;
+      --hot: #b42318;          /* 高亮标签（Oral / Highly Cited） */
+      --hot-soft: #fdeeeb;
+      --wrap: 860px;           /* 版心最大宽度 */
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      /* 系统字体：无需联网加载，中英文都有合适的字形 */
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+                   "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+    main a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(29, 78, 216, .4);
+    }
+    main a:hover { text-decoration-color: currentColor; }
+
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+    /* ========== 导航栏 ========== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, .94);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; gap: 6px 24px; min-height: 56px; }
+
+    .brand {
+      margin-right: auto;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .sections ul { display: flex; gap: 20px; margin: 0; padding: 0; list-style: none; white-space: nowrap; }
+    .sections a {
+      position: relative;
+      display: block;
+      padding: 6px 0;
+      font-size: .9rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    /* 悬停下划线动画（沿用原来的效果） */
+    .sections a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width .25s;
+    }
+    .sections a:hover { color: var(--accent); }
+    .sections a:hover::after { width: 100%; }
+
+    /* 中英文切换 */
+    .lang {
+      display: flex;
+      flex: none;
+      gap: 2px;
+      padding: 3px;
+      font-size: .85rem;
+      line-height: 1.6;
+      background: var(--soft);
+      border-radius: 999px;
+    }
+    .lang a { padding: 2px 12px; border-radius: 999px; color: var(--muted); text-decoration: none; }
+    .lang a:hover { color: var(--ink); }
+    .lang a[aria-current="page"] {
+      font-weight: 600;
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, .12);
+    }
+
+    /* ========== 顶部个人信息 ========== */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 48px 0 40px;
+    }
+    h1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 14px;
+      margin: 0 0 14px;
+      font-size: 2.125rem;
+      line-height: 1.25;
+    }
+    h1 .alt { font-size: 1.125rem; font-weight: 400; letter-spacing: .04em; color: var(--muted); }
+    .role { margin: 0; font-size: 1.0625rem; font-weight: 600; }
+    .affil { margin: 0; color: var(--muted); }
+
+    .contact { margin: 16px 0 0; padding: 0; list-style: none; font-size: .95rem; color: var(--muted); }
+    .contact li { display: flex; align-items: flex-start; gap: 8px; }
+    .contact svg { flex: none; width: 16px; height: 16px; margin-top: .35em; }
+
+    .links { margin: 14px 0 0; font-size: .95rem; }
+    .links a { margin-right: 16px; }
+
+    .avatar {
+      flex: none;
+      width: 168px;
+      max-width: 40%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    /* ========== 各版块通用 ========== */
+    section[id] {
+      padding: 30px 0 34px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 64px;   /* 点导航跳转时，标题不被吸顶导航栏挡住 */
+    }
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      line-height: 1.4;
+    }
+    h2::before {
+      content: "";
+      flex: none;
+      width: 4px;
+      height: 1.1em;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    /* ========== 个人介绍 ========== */
+    .about p { margin: 0 0 12px; text-align: justify; }
+
+    .news {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 12px 16px;
+      background: var(--accent-soft);
+      border-radius: 10px;
+    }
+    .news p { margin: 0; text-align: left; }
+    .news-tag {
+      flex: none;
+      padding: 1px 9px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    /* ========== 研究成果 ========== */
+    .pubs { margin: 0; padding: 0; list-style: none; }
+    .pubs li {
+      padding: 2px 0 2px 16px;
+      border-left: 2px solid var(--line);
+      transition: border-color .2s;
+    }
+    .pubs li + li { margin-top: 18px; }
+    .pubs li:hover { border-left-color: var(--accent); }
+    .pubs p { margin: 0; }
+    .pub-title { font-weight: 600; line-height: 1.5; }
+    .pub-authors, .pub-venue { font-size: .95rem; color: var(--muted); }
+    .pub-authors strong { color: var(--ink); }
+    .pub-links { font-size: .875rem; }
+    .pub-links a { margin-right: 14px; }
+
+    .badge {
+      display: inline-block;
+      padding: 0 8px;
+      font-size: .75rem;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 1.7;
+      color: var(--muted);
+      background: var(--soft);
+      border-radius: 999px;
+      vertical-align: 1px;
+    }
+    .badge.hot { color: var(--hot); background: var(--hot-soft); }
+
+    /* ========== 经历 / 获奖：左边时间，右边内容 ========== */
+    .rows { margin: 0; padding: 0; list-style: none; }
+    .rows li { display: grid; grid-template-columns: 7rem 1fr; column-gap: 16px; padding: 7px 0; }
+    .rows .when { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rows .sub { display: block; font-size: .95rem; color: var(--muted); }
+    .rows.awards li { grid-template-columns: 3.25rem 1fr; padding: 4px 0; }
+
+    .by { color: var(--muted); }   /* 颁发单位、项目来源等附加信息 */
+
+    /* ========== 普通列表（学术服务 / 科研项目） ========== */
+    .plain { margin: 0; padding-left: 1.25em; }
+    .plain li { padding: 3px 0; }
+    .plain li::marker { color: var(--accent); }
+
+    /* ========== 页脚 ========== */
+    .site-footer { border-top: 1px solid var(--line); }
+    .site-footer p { margin: 0; padding: 20px 0 28px; font-size: .875rem; color: var(--muted); text-align: right; }
+
+    /* ========== 平板 / 手机 ========== */
+    @media (max-width: 900px) {
+      .site-header { position: static; }
+      .nav { flex-wrap: wrap; column-gap: 12px; padding-top: 10px; padding-bottom: 6px; }
+      .sections { order: 3; flex-basis: 100%; }
+      .sections ul { flex-wrap: wrap; gap: 0 18px; }
+      section[id] { scroll-margin-top: 12px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 18px; }
+      .hero { flex-direction: column-reverse; align-items: flex-start; gap: 20px; padding: 28px 0; }
+      .avatar { width: 120px; }
+      h1 { font-size: 1.75rem; }
+      .about p { text-align: left; }   /* 窄屏两端对齐会把英文词间距拉得很大，改为左对齐 */
+      .rows li { grid-template-columns: 1fr; }
+      .rows.awards li { grid-template-columns: 3.25rem 1fr; }
+    }
+    @media (max-width: 360px) {
+      .brand { font-size: 1rem; }
+      .lang a { padding: 2px 9px; }
+    }
+
+    /* 系统开启“减少动态效果”时，关闭平滑滚动和过渡动画 */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
 
-<body>
-<!-- Navigation Bar -->
-<style>
-.navbar-custom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 30px;
-    background-color: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    font-family: 'Roboto', sans-serif;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-.navbar-custom .brand {
-    font-weight: 700;
-    font-size: 1.2em;
-    color: #333;
-    text-decoration: none;
-}
-.navbar-custom .nav-links {
-    list-style: none;
-    display: flex;
-    gap: 25px;
-    margin: 0;
-    padding: 0;
-}
-.navbar-custom .nav-links li a {
-    text-decoration: none;
-    color: #555;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    padding: 5px 0;
-    position: relative;
-}
-.navbar-custom .nav-links li a::after {
-    content: '';
-    position: absolute;
-    width: 0%;
-    height: 2px;
-    left: 0;
-    bottom: -2px;
-    background-color: #007BFF;
-    transition: width 0.3s;
-}
-.navbar-custom .nav-links li a:hover::after {
-    width: 100%;
-}
-.navbar-custom .nav-links li a:hover {
-    color: #007BFF;
-}
-@media (max-width: 1200px) {
-    .navbar-custom {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    .navbar-custom .nav-links {
-        flex-direction: column;
-        width: 100%;
-        gap: 10px;
-        margin-top: 10px;
-    }
-}
-</style>
+<body id="top">
 
-<nav class="navbar-custom">
-    <a href="#" class="brand">Chuancheng Song</a>
-    <ul class="nav-links">
-        <li><a href="index.html">中文</a></li>
-        <li><a href="en.html">English</a></li>
-    </ul>
-</nav>
+<!-- ==================== 导航栏 ==================== -->
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Chuancheng Song</a>
 
-<div class="container">
-    <div class="row">
-        <div class='row'>
-            <div class='col-xs-8'>
-                <br/>
-                <h2>Chuancheng Song</h2>
-                <br/>
-                <h4>Ph.D. Student</h4>
-                <h4>Institute of Information Engineering, Chinese Academy of Sciences</h4>
-                <h4>School of Cyber Security, University of Chinese Academy of Sciences</h4>
-                <br/>
-                <p><i class="fa fa-globe"></i>&nbsp;No.19 Shucun Road, Haidian, Beijing</p>
-                <p><i class="fa fa-envelope"></i>&nbsp;songchuancheng[at]iie.ac.cn</p>
-            </div>
-            <div class='col-xs-3'>
-                <div class='photo' style="text-align: right;">
-                    <img src="assets/images/fox.jpg"/>
-                </div>
-            </div>
-        </div>
-        <hr>
-        <h3>Introduction</h3>
-        <div class='researchInt'> 
-            <p style="text-align:justify">
-				I am currently a Ph.D. student at the Information Engineering Institute, Chinese Academy of Sciences, supervised by <a href="https://people.ucas.ac.cn/~caoyanan" target="_blank">Prof. Yanan Cao</a> (National Young Talent). My research focuses on graph foundation models, multi-agent system, graph anomaly detection, information security, and complex network analysis. I am selected as the <strong>Young Talent Fellow (Ph.D.) of the China Association for Science and Technology</strong> for my research efforts in <strong>trustworthy graph intelligence</strong>. I have published several papers in top-tier journals and conferences and have served as a PC member for AAAI, ICDM, COLING, ICIC, etc. I am also the first teaching assistant of the <strong>Fang Binxing Academician Experimental Class</strong>.
-            </p>
-        </div>
-        <hr>
-        
-        <h3>Research Highlights</h3>
-			
-		<div class="media">
-            <div class="media-body">
-                <p class="media-heading">
-                    <strong> High-Frequency Also Lies: Evidential Uncertainty-Aware Spectral Graph Anomaly Detection</strong><br/>
-                    <em> (under review) </em><br/>
-                </p>
-            </div>
-        </div>  
+    <nav class="sections" aria-label="Page sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#service">Service</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#awards">Awards</a></li>
+      </ul>
+    </nav>
 
-		<div class="media">
-            <div class="media-body">
-                <p class="media-heading">
-                    <strong>Breaking One-size-fits-all: Revisiting Out-of-Distribution Detection on Graphs under Diverse Distribution Shifts</strong><br/>
-                     <strong>Chuancheng Song</strong>, Hanyang Shen, Yan Dong, Xixun Lin, Yanmin Shang, Yanan Cao.<br/>
-                    <em>AAAI Conference on Artificial Intelligence (AAAI 2026)</em><br/>
-                </p>
-            </div>
-        </div>        
-        
-        <div class="media">
-            <div class="media-body">
-                <p class="media-heading">
-                    <strong>UniFORM: Towards Unified Framework for Anomaly Detection on Graphs</strong><br/>
-                     <strong>Chuancheng Song</strong>, Xixun Lin, Hanyang Shen, Yanmin Shang, Yanan Cao.<br/>
-                    <em>AAAI Conference on Artificial Intelligence (AAAI 2025, <font color="red">Oral Presentation</font>)</em><br/>
-                </p>
-            </div>
-        </div>
-        
-        <div class="media">
-            <div class="media-body">
-                <p class="media-heading">
-                    <strong>Task-level relations modelling for graph meta-learning</strong><br/>
-                     Yuchen Zhou, Yanan Cao, Yanmin Shang, Chuan Zhou, <strong>Chuancheng Song</strong>, Fengzhao Shi, Qian Li.<br/>
-                    <em>IEEE International Conference on Data Mining (ICDM 2022)</em><br/>
-                </p>
-            </div>
-        </div>
-        
-        <div class="media">
-            <div class="media-body">
-                <p class="media-heading">
-                    <strong>A feature tensor-based epileptic detection model based on improved edge removal approach for directed brain networks</strong><br/>
-                     <strong>Chuancheng Song</strong>, Youliang Huo, Junkai Ma, Weiwei Ding, Liye Wang, Jiafei Dai, Liya Huang..<br/>
-                    <em>Front. Neurosci.</em><br/>
-                </p>
-            </div>
-        </div>
-        
-        
-        <div class="media">
-            <div class="media-body">
-                <p class="media-heading">
-                    <strong>Research on the Node Importance of a Weighted Network Based on the K-Order Propagation Number Algorithm</strong><br/>
-                    Pingchuan Tang, <strong>Chuancheng Song</strong>, Weiwei Ding, Junkai Ma, Jun Dong, Liya Huang.<br/>
-                    <em>Entropy (<font color="red">Highly Cited Paper</font>)</em><br/>
-                </p>
-            </div>
-        </div>
+    <!-- 中文页如果不叫 index.html，把下面的 href 改成实际文件名 -->
+    <nav class="lang" aria-label="Language">
+      <a href="index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <a href="#top" aria-current="page">English</a>
+    </nav>
+  </div>
+</header>
 
+<main class="wrap">
 
-        <div class="media">
-            <div class="media-body">
-                <p class="media-heading">
-                    <strong>Research on Support Tensor Machine Based on Synchronous Brain Network for Emotion Classification</strong><br/>
-                    Liya Huang, Yibo Su, Junkai Ma, Weiwei Ding, <strong>Chuancheng Song</strong>.<br/>
-                    <em>Journal of Electronics & Information Technology</em><br/>
-                </p>
-            </div>
-        </div>
-       
+  <!-- ==================== 个人信息 ==================== -->
+  <div class="hero">
+    <div>
+      <h1>Chuancheng Song <span class="alt" lang="zh-CN">宋传承</span></h1>
+      <p class="role">Ph.D. Student</p>
+      <p class="affil">University of Chinese Academy of Sciences</p>
+      <p class="affil">Institute of Information Engineering, Chinese Academy of Sciences</p>
 
-        <hr>
-        <h3>Education</h3>
-        <ul>
-            <li>2021.09--2027.06 Ph.D., Information Engineering Institute, CAS | National Engineering Research Center of Information Security <br> 
-				Supervisor: <a href="https://people.ucas.ac.cn/~caoyanan" target="_blank">Yanan Cao</a> (National Young Talent, Deputy Director of the Research Laboratory)</li>
-            <li>2017.09--2021.06 B.Eng., Nanjing University of Posts and Telecommunications | Bell Honor School <br> 
-				Supervisor: Prof. Liya Huang (Dean of the School of E.E., Visiting Scholar at the University of California, San Diego)</li>
-        </ul>
-        <hr>
-        
-        <h3>Academic Service</h3>
-        <ul>
-            <li>2022.09-present: Program Committee Member: AAAI, ICDM, COLING, ICIC</li>
-            <li>2024.01-present: Teaching Assistant, Academician Fang Binxing Class</li>
-            <li>2025.01-present: Member, Youth Committee, Information Engineering Institute, Chinese Academy of Sciences</li>
-        </ul>
-        <hr>
-        
-        <h3>Teaching</h3>
-        <ul>
-            <li>2021.09--2022.01 Introduction to Data Science, Teaching Assistant, University of Chinese Academy of Sciences</li>
-            <li>2022.02--2022.06 Social Computing and Social Network Analysis, Teaching Assistant, University of Chinese Academy of Sciences</li>
-            <li>2022.06--2022.07 Stochastic Models in Intelligent Algorithms, Teaching Assistant, University of Chinese Academy of Sciences</li>
-        </ul>
-        <hr>
-        
-        <h3>Research Projects</h3>
-        <ul>
-            <li>National Key R&D Program Youth Scientist Project, Ministry of Science & Technology, Key Team Member</li>
-            <li>Analysis of specific user behaviors in cyberspace, Key Team Member </li>
-        </ul>
-        <hr>
-        
-        <h3>Awards</h3>
-        <ul>
-			<li>2026 CCF YEF Academic Showcase Third Prize (6th Place), China Computer Federation
-            <li>2025 Young Talent Fellow (Ph.D.), China Association for Science and Technology</li>
-            <li>2024 Special Contribution Award, the Fang Binxing Academician Experimental Class</li>
-            <li>2023 Excellent Student, University of Chinese Academy of Sciences</li>
-            <li>2022 Ph.D. First-class Scholarship, University of Chinese Academy of Sciences</li>
-            <li>2021 Provincial Excellent Graduate, Jiangsu Education Department</li>
-            <li>2020 Mathematical Contest in Modeling (MCM/ICM) Finalist, SIAM</li>
-            <li>2019 Full Scholarship for Stanford University Visit Student</li>
-        </ul>
-</div>
+      <ul class="contact">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          No.&nbsp;19 Shucun Road, Haidian District, Beijing
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          songchuancheng[at]iie.ac.cn
+        </li>
+      </ul>
 
-<hr>
-<footer class="footer">
-    <div class="container">
-        <p style="text-align: right"> @ 2025 Chuancheng Song</p>
+      <!-- 可选：把 href 换成自己的地址后取消注释，邮箱下方就会显示这几个常用链接
+      <p class="links">
+        <a href="你的 Google Scholar 主页地址" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a href="你的 GitHub 主页地址" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="你的简历 PDF 地址" target="_blank" rel="noopener noreferrer">CV</a>
+      </p>
+      -->
     </div>
+
+    <img class="avatar" src="assets/images/scc(1).jpg" alt="Photo of Chuancheng Song">
+  </div>
+
+  <!-- ==================== 个人介绍 ==================== -->
+  <section id="about" class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About Me</h2>
+
+    <p>I am a Ph.D. student at the University of Chinese Academy of Sciences (UCAS) and was selected for the <strong>Doctoral Student Special Program of the Young Science and Technology Talent Cultivation Program</strong> run by the China Association for Science and Technology (CAST). I conduct my doctoral research at the Institute of Information Engineering, Chinese Academy of Sciences (IIE,&nbsp;CAS), advised by Prof.&nbsp;<a href="https://people.ucas.ac.cn/~caoyanan" target="_blank" rel="noopener noreferrer">Yanan Cao</a>. My research interests include graph data mining, AI safety, and multi-agent systems.</p>
+
+    <p>My doctoral research responds to major national needs in cyberspace security governance and focuses on graph anomaly detection algorithms for complex, open-world scenarios; the results have been applied in major national engineering projects. Building on this work, I further explore cooperation and safety in multi-agent systems in open environments (Cooperative AI Safety). I study how agents with heterogeneous goals, information, and permissions interact in long-horizon collaborative tasks, how their cooperation fails, and what safety risks arise, including agent collusion, anomalous collaborative behavior, permission boundary violations, and sensitive information leakage. To this end, I work on automated red teaming and safety evaluation, and explore how red-teaming feedback can drive the training, inference, and safety alignment of large models.</p>
+
+    <p>I have long served as a PC member for international conferences including ICML, NeurIPS, KDD, and AAAI, and as a reviewer for journals including TOIS, TKDD, and WWWJ. I have also served as the first teaching assistant of the Academician Fang Binxing Experimental Class at UCAS and as Student Chair of the CAST Doctoral Student Special Program Forum at the China National Computer Congress (CNCC&nbsp;2026), hosted by the China Computer Federation (CCF).</p>
+
+    <div class="news">
+      <span class="news-tag">News</span>
+      <p>Our open-source project, <a href="https://github.com/ld0574/revguard" target="_blank" rel="noopener noreferrer">a multi-agent governance system for sensitive enterprise fund settlement scenarios</a>, placed 5th in the Agent Infra Grand Finals of the Global Open-source AI Challenge (GOAI) and received the GOAI Open-Source Pioneer Award!</p>
+    </div>
+  </section>
+
+  <!-- ==================== 研究成果 ==================== -->
+  <section id="publications" aria-labelledby="publications-title">
+    <h2 id="publications-title">Publications</h2>
+
+    <!-- 想给某篇论文加链接时，在该条目的最后加一行，例如：
+         <p class="pub-links"><a href="论文 PDF 地址">PDF</a><a href="代码仓库地址">Code</a></p> -->
+    <ul class="pubs">
+      <li>
+        <p class="pub-title">Learning from Self-State: Dual-View Internal Feedback for LLM Self-Evolution</p>
+        <p class="pub-venue"><span class="badge">Under review</span></p>
+      </li>
+
+      <li>
+        <p class="pub-title">When Learning Backfires: Controlled Forgetting for Online Test-Time Adaptation in Dynamic Graph Anomaly Detection</p>
+        <p class="pub-venue"><span class="badge">Under review</span></p>
+      </li>
+
+      <li>
+        <p class="pub-title">High-Frequency Also Lies: Evidential Uncertainty-Aware Spectral Graph Anomaly Detection</p>
+        <p class="pub-venue"><span class="badge">Under review</span></p>
+      </li>
+
+      <li>
+        <p class="pub-title">Breaking One-size-fits-all: Revisiting Out-of-Distribution Detection on Graphs under Diverse Distribution Shifts</p>
+        <p class="pub-authors"><strong>Chuancheng Song</strong>, Hanyang Shen, Yan Dong, Xixun Lin, Yanmin Shang, Yanan Cao.</p>
+        <p class="pub-venue"><em>AAAI Conference on Artificial Intelligence (AAAI 2026)</em></p>
+      </li>
+
+      <li>
+        <p class="pub-title">UniFORM: Towards Unified Framework for Anomaly Detection on Graphs</p>
+        <p class="pub-authors"><strong>Chuancheng Song</strong>, Xixun Lin, Hanyang Shen, Yanmin Shang, Yanan Cao.</p>
+        <p class="pub-venue"><em>AAAI Conference on Artificial Intelligence (AAAI 2025)</em> <span class="badge hot">Oral Presentation</span></p>
+      </li>
+
+      <li>
+        <p class="pub-title">Task-level relations modelling for graph meta-learning</p>
+        <p class="pub-authors">Yuchen Zhou, Yanan Cao, Yanmin Shang, Chuan Zhou, <strong>Chuancheng Song</strong>, Fengzhao Shi, Qian Li.</p>
+        <p class="pub-venue"><em>IEEE International Conference on Data Mining (ICDM 2022)</em></p>
+      </li>
+
+      <li>
+        <p class="pub-title">A feature tensor-based epileptic detection model based on improved edge removal approach for directed brain networks</p>
+        <p class="pub-authors"><strong>Chuancheng Song</strong>, Youliang Huo, Junkai Ma, Weiwei Ding, Liye Wang, Jiafei Dai, Liya Huang.</p>
+        <p class="pub-venue"><em>Front. Neurosci.</em></p>
+      </li>
+
+      <li>
+        <p class="pub-title">Research on the Node Importance of a Weighted Network Based on the K-Order Propagation Number Algorithm</p>
+        <p class="pub-authors">Pingchuan Tang, <strong>Chuancheng Song</strong>, Weiwei Ding, Junkai Ma, Jun Dong, Liya Huang.</p>
+        <p class="pub-venue"><em>Entropy</em> <span class="badge hot">Highly Cited Paper</span></p>
+      </li>
+
+      <li>
+        <p class="pub-title">Research on Support Tensor Machine Based on Synchronous Brain Network for Emotion Classification</p>
+        <p class="pub-authors">Liya Huang, Yibo Su, Junkai Ma, Weiwei Ding, <strong>Chuancheng Song</strong>.</p>
+        <p class="pub-venue"><em>Journal of Electronics &amp; Information Technology</em></p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ==================== 学习与实习经历 ==================== -->
+  <section id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Education &amp; Experience</h2>
+
+    <ul class="rows">
+      <li>
+        <span class="when">2026 – 2027</span>
+        <div>
+          <strong>Microsoft Research Asia (MSRA)</strong>
+          <span class="sub">Visiting Research Intern · General Artificial Intelligence (GenAI) Group</span>
+        </div>
+      </li>
+      <li>
+        <span class="when">2021 – 2027</span>
+        <div>
+          <strong>University of Chinese Academy of Sciences (UCAS)</strong>
+          <span class="sub">Ph.D. Student · Institute of Information Engineering, Chinese Academy of Sciences</span>
+        </div>
+      </li>
+      <li>
+        <span class="when">2019</span>
+        <div>
+          <strong>Stanford University</strong>
+          <span class="sub">Visiting Student · Department of Computer Science, School of Engineering</span>
+        </div>
+      </li>
+      <li>
+        <span class="when">2017 – 2021</span>
+        <div>
+          <strong>Nanjing University of Posts and Telecommunications (NJUPT)</strong>
+          <span class="sub">B.Eng. · Bell Honors School / School of Computer Science, Science and Engineering Intensification&nbsp;Class</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ==================== 学术服务 ==================== -->
+  <section id="service" aria-labelledby="service-title">
+    <h2 id="service-title">Academic Service</h2>
+
+    <ul class="plain">
+      <li>Student Chair, CAST Doctoral Student Special Program Forum, CNCC&nbsp;2026, China Computer Federation</li>
+      <li>PC member for international conferences including ICML, NeurIPS, KDD, and AAAI; reviewer for journals including TOIS, TKDD, and WWWJ</li>
+      <li>First teaching assistant, Academician Fang Binxing Experimental Class, UCAS</li>
+      <li>Member of the Youth League Committee, IIE,&nbsp;CAS</li>
+    </ul>
+  </section>
+
+  <!-- ==================== 科研项目 ==================== -->
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Research Projects</h2>
+
+    <ul class="plain">
+      <li>National Key R&amp;D Program of China, Young Scientists Project “Theory of Coordinated Correlation of Security Behaviors across Cyberspace and Real-World Society”<span class="by">, Ministry of Science and Technology, core member</span></li>
+      <li>Analysis of Specific User Behaviors in Cyberspace<span class="by">, national agency, core member</span></li>
+    </ul>
+  </section>
+
+  <!-- ==================== 获奖情况 ==================== -->
+  <section id="awards" aria-labelledby="awards-title">
+    <h2 id="awards-title">Honors &amp; Awards</h2>
+
+    <ul class="rows awards">
+      <li><span class="when">2026</span><span>5th place worldwide, Agent Infra track, Global Open-source AI Challenge (GOAI)</span></li>
+      <li><span class="when">2026</span><span>2nd place nationwide (Leaderboard&nbsp;A), Jittor Artificial Intelligence Challenge<span class="by">, National Natural Science Foundation of China and Tsinghua University</span></span></li>
+      <li><span class="when">2026</span><span>Top&nbsp;40 nationwide (graduate student group), Xinghang Program of the <em>Journal of Electronics &amp; Information Technology</em></span></li>
+      <li><span class="when">2026</span><span>6th place nationwide (Ph.D. group), Academic Show at the CCF Young Elite Forum (YEF)<span class="by">, China Computer Federation</span></span></li>
+      <li><span class="when">2025</span><span>Doctoral Student Special Program of the Young Science and Technology Talent Cultivation Program<span class="by">, China Association for Science and Technology</span></span></li>
+      <li><span class="when">2024</span><span>Special Contribution Award, Academician Fang Binxing Experimental Class<span class="by">, IIE,&nbsp;CAS</span></span></li>
+      <li><span class="when">2023</span><span>Merit Student; Outstanding Student Leader<span class="by">, UCAS</span></span></li>
+      <li><span class="when">2022</span><span>First-Class Doctoral Scholarship<span class="by">, UCAS</span></span></li>
+      <li><span class="when">2022</span><span>Merit Student; Outstanding Student Leader; Outstanding Youth League Leader<span class="by">, UCAS</span></span></li>
+      <li><span class="when">2021</span><span>Provincial Outstanding Graduate<span class="by">, Jiangsu Provincial Department of Education</span></span></li>
+      <li><span class="when">2020</span><span>Finalist, Mathematical Contest in Modeling (MCM/ICM)<span class="by">, Consortium for Mathematics and Its Applications</span></span></li>
+      <li><span class="when">2019</span><span>Full Scholarship for Overseas Visiting Study at Stanford University<span class="by">, NJUPT</span></span></li>
+      <li><span class="when">2018</span><span>Outstanding Staff Member, Jiangsu Division of the National Olympiad in Informatics<span class="by">, Jiangsu Association for Science and Technology</span></span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Chuancheng Song</p>
+  </div>
 </footer>
+
 </body>
 </html>
-
-
-
-
-
-
-
